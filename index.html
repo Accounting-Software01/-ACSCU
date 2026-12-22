@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACSCU — Association of Christian Schools, Colleges and Universities | Kaduna State</title>
+
+  <!-- Google Fonts: ANAN-style Corporate Sans-Serif Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            anan: {
+              blue: '#003366',
+              blueDark: '#002244',
+              blueMid: '#0A3B7C',
+              red: '#C8102E',
+              redHover: '#A50D25',
+              gold: '#D4AF37',
+              grayBg: '#F4F6F9',
+              border: '#E2E8F0',
+              ink: '#1E293B',
+              body: '#475569',
+              muted: '#64748B',
+            }
+          },
+          fontFamily: {
+            heading: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            sans: ['"Open Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: "Open Sans", system-ui, sans-serif;
+      color: #475569;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: "Montserrat", system-ui, sans-serif;
+    }
+
+    /* Subtle corporate geometric dot/line pattern for the hero banner */
+    .hero-bg-1 {
+      background-color: #003366;
+      background-image:
+        linear-gradient(120deg, rgba(0, 34, 68, 0.96) 0%, rgba(0, 51, 102, 0.90) 55%, rgba(10, 59, 124, 0.88) 100%),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, 24px 24px, 48px 48px;
+    }
+
+    .hero-bg-2 {
+      background-color: #0A3B7C;
+      background-image:
+        linear-gradient(125deg, rgba(0, 34, 68, 0.96) 0%, rgba(10, 59, 124, 0.90) 60%, rgba(200, 16, 46, 0.25) 100%),
+        radial-gradient(rgba(212, 175, 55, 0.18) 1.2px, transparent 1.2px);
+      background-size: auto, 28px 28px;
+    }
+
+    /* Hero slide transitions */
+    .hero-slide-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+    }
+    .hero-slide-inactive {
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      inset: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+
+    /* Dropdown menus on desktop */
+    .nav-group:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+    }
+
+    /* Modal & Toast animations */
+    .modal-fade { animation: fadeIn 0.18s ease-out forwards; }
+    .modal-pop { animation: popIn 0.22s ease-out forwards; }
+    .toast-anim { animation: slideUp 0.25s ease-out forwards; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-white text-anan-body antialiased selection:bg-anan-blue selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP UTILITY BAR & MAIN STICKY HEADER (ANAN.ORG.NG STYLE)           -->
+  <!-- ===================================================================== -->
+  <div class="bg-anan-blueDark text-slate-200 text-[11px] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 truncate">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-anan-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>08103448110 / 08062269146</span>
+        </span>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <a href="mailto:secretariat@acscu.edu.org" class="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-anan-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>secretariat@acscu.edu.org</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 font-semibold">
+        <button onclick="openVerifyModal()" class="hover:text-anan-gold transition-colors">Verify Institution</button>
+        <span class="text-white/30">|</span>
+        <button onclick="openPortalModal()" class="hover:text-anan-gold transition-colors">Members Portal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-anan-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: Bespoke SVG Crest + Wordmark -->
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="w-12 h-12 shrink-0" aria-hidden="true">
+          <!-- ACSCU Kaduna State Crest: Royal Blue, Gold & Crimson Shield with Cross + Open Book -->
+          <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="37" fill="#FFFFFF" stroke="#003366" stroke-width="2.5"/>
+            <circle cx="40" cy="40" r="33" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+            <path d="M40 12L19 19V37C19 50.5 28 59.5 40 63C52 59.5 61 50.5 61 37V19L40 12Z" fill="#003366" stroke="#C8102E" stroke-width="2.2"/>
+            <path d="M40 16L22.5 21.8V37C22.5 48 30 55.6 40 58.6C50 55.6 57.5 48 57.5 37V21.8L40 16Z" fill="#0A3B7C" stroke="#D4AF37" stroke-width="0.9"/>
+            <!-- Cross -->
+            <path d="M40 20V36M33 26.5H47" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Open Book -->
+            <path d="M27 42C31.5 39.8 35.8 40.8 40 43.2C44.2 40.8 48.5 39.8 53 42V51C48.5 49 44.2 49.6 40 51.8C35.8 49.6 31.5 49 27 51V42Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.2"/>
+            <path d="M40 43.2V51.8" stroke="#C8102E" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-heading text-xl font-extrabold text-anan-blue tracking-tight">ACSCU</div>
+          <div class="text-[11px] font-semibold text-anan-muted uppercase tracking-wider">Kaduna State, Nigeria</div>
+        </div>
+      </a>
+
+      <!-- Right: Single-Line Horizontal Nav with Dropdowns -->
+      <nav class="hidden lg:flex items-center gap-5 font-heading text-[12px] font-bold uppercase tracking-wide text-anan-ink">
+        <a href="#home" class="text-anan-red hover:text-anan-red transition-colors">Home</a>
+
+        <!-- About ACSCU Dropdown -->
+        <div class="nav-group relative py-6">
+          <a href="#welcome" class="inline-flex items-center gap-1 hover:text-anan-blue transition-colors">
+            <span>About ACSCU</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="nav-dropdown absolute left-0 top-full w-56 bg-white border border-anan-border border-t-2 border-t-anan-red shadow-lg rounded-b py-2 font-sans text-xs font-medium normal-case tracking-normal text-anan-ink">
+            <a href="#welcome" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Desk of the Chairman</a>
+            <a href="#stats" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Board &amp; Council</a>
+            <button onclick="openRubricModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Tenets of Faith</button>
+            <a href="#why-member" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Governance</a>
+            <a href="#partners" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Affiliations</a>
+            <a href="#footer" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Secretariat</a>
+          </div>
+        </div>
+
+        <!-- Members Dropdown -->
+        <div class="nav-group relative py-6">
+          <a href="#quick-actions" class="inline-flex items-center gap-1 hover:text-anan-blue transition-colors">
+            <span>Members</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="nav-dropdown absolute left-0 top-full w-56 bg-white border border-anan-border border-t-2 border-t-anan-red shadow-lg rounded-b py-2 font-sans text-xs font-medium normal-case tracking-normal text-anan-ink">
+            <button onclick="openMembershipModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Become a Member</button>
+            <button onclick="openPortalModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Members Portal</button>
+            <button onclick="openLicensureModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">CPD &amp; Seminars</button>
+            <button onclick="openRubricModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Accreditation Guide</button>
+            <a href="#partners" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Recognized Institutions</a>
+            <a href="#footer" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">State Chapters</a>
+          </div>
+        </div>
+
+        <!-- CCET/OCU Dropdown -->
+        <div class="nav-group relative py-6">
+          <a href="#partners" class="inline-flex items-center gap-1 hover:text-anan-blue transition-colors">
+            <span>CCET/OCU</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="nav-dropdown absolute left-0 top-full w-56 bg-white border border-anan-border border-t-2 border-t-anan-red shadow-lg rounded-b py-2 font-sans text-xs font-medium normal-case tracking-normal text-anan-ink">
+            <button onclick="openVerifyModal('CCET')" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">CCET/OCU Portal</button>
+            <a href="#footer" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Study Centres</a>
+            <button onclick="openMembershipModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Admissions</button>
+          </div>
+        </div>
+
+        <!-- Resources Dropdown -->
+        <div class="nav-group relative py-6">
+          <a href="#programmes" class="inline-flex items-center gap-1 hover:text-anan-blue transition-colors">
+            <span>Resources</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="nav-dropdown absolute left-0 top-full w-56 bg-white border border-anan-border border-t-2 border-t-anan-red shadow-lg rounded-b py-2 font-sans text-xs font-medium normal-case tracking-normal text-anan-ink">
+            <button onclick="openRubricModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Self-Study Guide</button>
+            <a href="#publications" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Publications</a>
+            <button onclick="openEventModal()" class="w-full text-left block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Event Gallery</button>
+            <a href="#newsletter" class="block px-4 py-2 hover:bg-anan-grayBg hover:text-anan-blue">Newsletters</a>
+          </div>
+        </div>
+
+        <a href="#footer" class="hover:text-anan-blue transition-colors">Contact</a>
+
+        <!-- Search Icon Button -->
+        <button onclick="openSearchModal()" aria-label="Search site" class="p-2 rounded-full text-anan-blue hover:bg-anan-grayBg transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Buttons -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button onclick="openSearchModal()" aria-label="Search" class="p-2 rounded border border-anan-border text-anan-blue hover:bg-anan-grayBg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2 rounded border border-anan-border text-anan-blue hover:bg-anan-grayBg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-anan-border px-4 py-4 space-y-1.5 shadow-lg">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-heading font-bold text-anan-red bg-anan-grayBg">Home</a>
+      <a href="#welcome" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">About ACSCU</a>
+      <a href="#quick-actions" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">Members &amp; Portal</a>
+      <a href="#programmes" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">Programmes &amp; Rubric</a>
+      <a href="#partners" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">CCET/OCU &amp; Partners</a>
+      <a href="#publications" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">Publications</a>
+      <a href="#footer" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded text-sm font-semibold text-anan-ink hover:bg-anan-grayBg">Contact</a>
+      <div class="grid grid-cols-2 gap-2 pt-3 border-t border-anan-border">
+        <button onclick="toggleMobileMenu(); openMembershipModal();" class="py-2.5 rounded bg-anan-red text-white text-xs font-heading font-bold uppercase">Become a Member</button>
+        <button onclick="toggleMobileMenu(); openVerifyModal();" class="py-2.5 rounded border border-anan-blue text-anan-blue text-xs font-heading font-bold uppercase">Verify Status</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FULL-WIDTH HERO BANNER (2-SLIDE SWITCHER)                          -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative w-full min-h-[480px] sm:min-h-[520px] bg-anan-blue overflow-hidden text-white">
+    <!-- Slide 1 -->
+    <div id="hero-slide-0" class="hero-slide-active hero-bg-1 min-h-[480px] sm:min-h-[520px] flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border-l-4 border-anan-red text-white text-xs font-heading font-bold uppercase tracking-widest">
+            <span>Quality Assurance &bull; Accreditation &bull; Licensure</span>
+          </div>
+          <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            Welcome to ACSCU
+          </h1>
+          <p class="font-heading text-base sm:text-xl font-semibold text-slate-100">
+            Association of Christian Schools, Colleges and Universities, Kaduna State
+          </p>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            Advancing excellence in Christian higher education through structured self-study evaluation, institutional integrity, teacher certification, and technical affiliation.
+          </p>
+          <div class="flex flex-wrap gap-3.5 pt-3">
+            <button onclick="openMembershipModal()" class="px-6 py-3 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider shadow transition-colors">
+              Become a Member
+            </button>
+            <button onclick="openVerifyModal()" class="px-6 py-3 rounded bg-transparent hover:bg-white/10 border-2 border-white text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors">
+              Verify Institution
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div id="hero-slide-1" class="hero-slide-inactive hero-bg-2 min-h-[480px] sm:min-h-[520px] flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border-l-4 border-anan-gold text-white text-xs font-heading font-bold uppercase tracking-widest">
+            <span>CCET / OCU Affiliation &bull; 4-Tier Compliance Rubric</span>
+          </div>
+          <h2 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            Advancing Standards in Christian Education
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            Empowering Pastor Schools, Bible Colleges, Christian Universities, and Seminaries through our 4-tier Compliance Rubric (NC, PC, C, EC), biennial Teacher Licensure, and CCET/OCU technical affiliation.
+          </p>
+          <div class="flex flex-wrap gap-3.5 pt-3">
+            <button onclick="openRubricModal()" class="px-6 py-3 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider shadow transition-colors">
+              Explore Self-Study Guide
+            </button>
+            <button onclick="openLicensureModal()" class="px-6 py-3 rounded bg-transparent hover:bg-white/10 border-2 border-white text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors">
+              Teacher Licensure
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide Switcher Controls -->
+    <div class="absolute bottom-6 right-6 z-20 flex items-center gap-2">
+      <button onclick="goToHeroSlide(0)" class="hero-dot w-8 h-2 rounded-full bg-anan-red transition-all" aria-label="Slide 1"></button>
+      <button onclick="goToHeroSlide(1)" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="Slide 2"></button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. WELCOME TO ACSCU SECTION (ANAN SPLIT LAYOUT)                       -->
+  <!-- ===================================================================== -->
+  <section id="welcome" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Content (8 cols) -->
+        <div class="lg:col-span-8 space-y-5">
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-anan-ink">Welcome to ACSCU</h2>
+            <div class="w-16 h-1 bg-anan-red mt-2.5"></div>
+          </div>
+
+          <p class="text-sm sm:text-[15px] text-anan-body leading-relaxed">
+            The <strong>Association of Christian Schools, Colleges and Universities (ACSCU), Kaduna State of Nigeria</strong> serves as a parent membership body and non-public accrediting and quality assurance agency committed to advancing biblical scholarship, academic governance, and institutional integrity.
+          </p>
+
+          <p class="text-sm sm:text-[15px] text-anan-body leading-relaxed">
+            Under the leadership of <strong>Dr. Pastor Filibus Solomon (Executive Chairman &amp; Operating Officer)</strong>, ACSCU provides structured evaluation, peer review, and educator licensure across six recognized institutional categories: <strong>Pastor Schools, Bible Institutes, Bible Colleges, Christian Colleges, Christian Universities, and Christian Seminaries</strong>.
+          </p>
+
+          <p class="text-sm sm:text-[15px] text-anan-body leading-relaxed">
+            Through technical affiliation with <strong>Christian College of Education Technical / Open Christian University (CCET/OCU)</strong>, Delaware/California, U.S.A., our network bridges distance higher education with rigorous, accountable Christian quality standards right from Samaru, Zaria.
+          </p>
+        </div>
+
+        <!-- Right Highlight Box (4 cols) -->
+        <div class="lg:col-span-4">
+          <div class="bg-anan-grayBg border border-anan-border border-t-4 border-t-anan-blue rounded p-6 space-y-4">
+            <div class="font-heading text-sm font-extrabold uppercase tracking-wider text-anan-blue">At a Glance</div>
+            <div class="divide-y divide-anan-border text-sm">
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-anan-body font-medium">Executive Chairman</span>
+                <span class="font-semibold text-anan-ink text-right">Dr. Filibus Solomon</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-anan-body font-medium">Headquarters</span>
+                <span class="font-semibold text-anan-ink">Samaru, Zaria</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-anan-body font-medium">Accreditation Cycle</span>
+                <span class="font-semibold text-anan-red">5 Years</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between">
+                <span class="text-anan-body font-medium">Agency Approval</span>
+                <span class="font-semibold text-anan-blue">Annual (1 Yr)</span>
+              </div>
+            </div>
+            <button onclick="openRubricModal()" class="w-full py-2.5 rounded bg-anan-blue hover:bg-anan-blueMid text-white font-heading text-xs font-bold uppercase tracking-wider transition-colors">
+              View Self-Study Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. QUICK ACTION 3-CARD STRIP (ANAN STYLE)                             -->
+  <!-- ===================================================================== -->
+  <section id="quick-actions" class="py-12 bg-anan-grayBg border-y border-anan-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white border border-anan-border border-t-4 border-t-anan-blue rounded p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading text-lg font-extrabold text-anan-ink mb-2">Members Portal</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Update your institution profile, pay annual dues, and track licensure status.</p>
+          </div>
+          <div class="mt-5">
+            <button onclick="openPortalModal()" class="px-5 py-2.5 rounded bg-anan-blue hover:bg-anan-blueMid text-white font-heading text-xs font-bold uppercase tracking-wider transition-colors">
+              Visit Portal
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white border border-anan-border border-t-4 border-t-anan-red rounded p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading text-lg font-extrabold text-anan-ink mb-2">Become a Member</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Learn more about accreditation eligibility, corporate grades, and institutional membership.</p>
+          </div>
+          <div class="mt-5">
+            <button onclick="openMembershipModal()" class="px-5 py-2.5 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs font-bold uppercase tracking-wider transition-colors">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white border border-anan-border border-t-4 border-t-anan-blue rounded p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading text-lg font-extrabold text-anan-ink mb-2">Verify Institution</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Confirm the accreditation status of any ACSCU member school, college, or seminary.</p>
+          </div>
+          <div class="mt-5">
+            <button onclick="openVerifyModal()" class="px-5 py-2.5 rounded bg-anan-blue hover:bg-anan-blueMid text-white font-heading text-xs font-bold uppercase tracking-wider transition-colors">
+              Check Status
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PROGRAMME HIGHLIGHT 3-CARD GRID                                    -->
+  <!-- ===================================================================== -->
+  <section id="programmes" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Highlight 1 -->
+        <div class="border border-anan-border rounded p-7 hover:border-anan-blue hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-heading font-bold uppercase tracking-widest text-anan-red mb-2">Quality Assurance</div>
+            <h3 class="font-heading text-xl font-extrabold text-anan-blue mb-3">SELF-STUDY GUIDE (NC&ndash;EC)</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Detailed compliance evaluation across 6 core institutional domains.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-anan-border">
+            <button onclick="openRubricModal()" class="font-heading text-xs font-extrabold uppercase tracking-wider text-anan-red hover:text-anan-blue transition-colors">
+              CLICK HERE &raquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight 2 -->
+        <div class="border border-anan-border rounded p-7 hover:border-anan-blue hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-heading font-bold uppercase tracking-widest text-anan-red mb-2">Certification</div>
+            <h3 class="font-heading text-xl font-extrabold text-anan-blue mb-3">TEACHER LICENSURE</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Professional certification (&#8358;50,000 new / &#8358;25,000 renewal, valid 2 years).</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-anan-border">
+            <button onclick="openLicensureModal()" class="font-heading text-xs font-extrabold uppercase tracking-wider text-anan-red hover:text-anan-blue transition-colors">
+              CLICK HERE &raquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight 3 -->
+        <div class="border border-anan-border rounded p-7 hover:border-anan-blue hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-heading font-bold uppercase tracking-widest text-anan-red mb-2">Annual Assembly</div>
+            <h3 class="font-heading text-xl font-extrabold text-anan-blue mb-3">ANNUAL CONVOCATION &amp; SUMMIT</h3>
+            <p class="text-sm text-anan-body leading-relaxed">Join evaluators, provosts, and educators at the Kaduna State Annual Assembly.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-anan-border">
+            <button onclick="openEventModal()" class="font-heading text-xs font-extrabold uppercase tracking-wider text-anan-red hover:text-anan-blue transition-colors">
+              CLICK HERE &raquo;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. "WHY BECOME A MEMBER" SPLIT SECTION                                -->
+  <!-- ===================================================================== -->
+  <section id="why-member" class="py-16 sm:py-20 bg-anan-grayBg border-t border-anan-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Checklist -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-anan-ink">Why become a member</h2>
+            <div class="w-16 h-1 bg-anan-red mt-2.5"></div>
+          </div>
+
+          <ul class="space-y-3.5 text-sm sm:text-[15px] font-semibold text-anan-ink">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-anan-blue text-white flex items-center justify-center text-xs shrink-0">&#10003;</span>
+              <span>Accredited Recognition</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-anan-blue text-white flex items-center justify-center text-xs shrink-0">&#10003;</span>
+              <span>Quality Assurance &amp; Governance</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-anan-blue text-white flex items-center justify-center text-xs shrink-0">&#10003;</span>
+              <span>Continuous Professional Development (CPD)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-anan-blue text-white flex items-center justify-center text-xs shrink-0">&#10003;</span>
+              <span>Networking &amp; Institutional Community</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-anan-blue text-white flex items-center justify-center text-xs shrink-0">&#10003;</span>
+              <span>Doctrinal &amp; Ethical Standards</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <button onclick="openMembershipModal()" class="px-6 py-3 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs font-bold uppercase tracking-wider transition-colors">
+              Learn more
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Bordered Feature Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white border border-anan-border rounded overflow-hidden shadow-sm">
+            <div class="h-2 bg-anan-blue"></div>
+            <div class="p-8 space-y-4">
+              <div class="inline-block px-3 py-1 bg-anan-grayBg text-anan-blue font-heading text-[11px] font-bold uppercase tracking-widest rounded">
+                Institutional Standing
+              </div>
+              <h3 class="font-heading text-2xl font-extrabold text-anan-ink leading-snug">
+                ACSCU is a recognized body dedicated to excellence in Christian education
+              </h3>
+              <p class="text-sm text-anan-body leading-relaxed">
+                Member institutions benefit from clear self-study standards, peer-reviewed evaluation committees, corporate grading (Grade A: 250+ staff, Grade B: 100&ndash;250, Grade C: under 100), and recognized educator licensure valid across the association network.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. "POLISH YOUR INSTITUTION" ROYAL BLUE STATS BAND                    -->
+  <!-- ===================================================================== -->
+  <section id="stats" class="bg-anan-blue text-white py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Polish your institution</h2>
+          <div class="w-14 h-1 bg-anan-red"></div>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-1">
+            One of ACSCU&rsquo;s missions is to strengthen academic standards, leadership integrity, and quality assurance across Christian institutions.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-6">
+          <div class="bg-anan-blueDark/80 border-t-4 border-anan-red rounded p-6 text-center">
+            <div class="font-heading text-4xl font-extrabold text-white">7</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-200 mt-2">Board &amp; Council Members</div>
+          </div>
+          <div class="bg-anan-blueDark/80 border-t-4 border-anan-red rounded p-6 text-center">
+            <div class="font-heading text-4xl font-extrabold text-white">6</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-200 mt-2">Recognized School Categories</div>
+          </div>
+          <div class="bg-anan-blueDark/80 border-t-4 border-anan-red rounded p-6 text-center">
+            <div class="font-heading text-4xl font-extrabold text-white">4</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-200 mt-2">Compliance Grading Tiers (NC, PC, C, EC)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. "THEY TRUST US — OUR PARTNERS & RECOGNIZED INSTITUTIONS"           -->
+  <!-- ===================================================================== -->
+  <section id="partners" class="py-16 sm:py-20 bg-white border-b border-anan-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-xs font-heading font-bold uppercase tracking-widest text-anan-red mb-1.5">They trust us</div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-anan-ink">Our Partners &amp; Recognized Institutions</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">CCET / OCU</div>
+          <div class="text-xs text-anan-body mt-1">Christian College of Education Technical / Open Christian University (Lewes, DE, U.S.A.)</div>
+        </div>
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">ICTBTC</div>
+          <div class="text-xs text-anan-body mt-1">International Christian Teachers Bible Training College</div>
+        </div>
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">CTBTC</div>
+          <div class="text-xs text-anan-body mt-1">Christian Teachers Bible Training College</div>
+        </div>
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">ACBI</div>
+          <div class="text-xs text-anan-body mt-1">Accelerate College of the Bible International</div>
+        </div>
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">A.C.E.</div>
+          <div class="text-xs text-anan-body mt-1">Accelerated Christian Education School of Tomorrow</div>
+        </div>
+        <div class="border border-anan-border rounded p-5 hover:border-anan-blue transition-colors bg-anan-grayBg/50">
+          <div class="font-heading text-base font-extrabold text-anan-blue">Charity &amp; Faith Mission</div>
+          <div class="text-xs text-anan-body mt-1">Samaru, Zaria Study Centre</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. "DIRECTLY FROM THE BLOG — LATEST PUBLICATIONS"                     -->
+  <!-- ===================================================================== -->
+  <section id="publications" class="py-16 sm:py-20 bg-anan-grayBg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <div class="text-xs font-heading font-bold uppercase tracking-widest text-anan-red mb-1.5">Directly from the blog</div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-anan-ink">Latest Publications</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white border border-anan-border rounded overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="h-1.5 bg-anan-blue"></div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2 py-0.5 rounded bg-anan-grayBg text-anan-blue font-heading font-bold uppercase text-[10px]">Accreditation</span>
+                <span class="text-anan-muted font-medium">Feb 2026</span>
+              </div>
+              <h3 class="font-heading text-lg font-extrabold text-anan-ink leading-snug">
+                2026 Self-Study Evaluation &amp; Compliance Review Schedule
+              </h3>
+              <p class="text-sm text-anan-body leading-relaxed">
+                Member institutions scheduled for 5-year accreditation renewal are advised to submit Domain 1.0&ndash;6.0 self-study documentation ahead of peer-review visits.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticleModal('2026 Self-Study Evaluation & Compliance Review Schedule', 'Accreditation • Feb 2026', 'All accredited schools, Bible colleges, and seminaries due for the 2026 re-evaluation cycle should obtain the updated Self-Study Guide from the Secretariat at No. 17 Mamman Yola, Samaru, Zaria or request an electronic copy via secretariat@acscu.edu.org.')" class="font-heading text-xs font-bold text-anan-red hover:text-anan-blue transition-colors">
+              Read More &raquo;
+            </button>
+          </div>
+        </article>
+
+        <article class="bg-white border border-anan-border rounded overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="h-1.5 bg-anan-red"></div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2 py-0.5 rounded bg-red-50 text-anan-red font-heading font-bold uppercase text-[10px]">Licensure</span>
+                <span class="text-anan-muted font-medium">Dec 2026</span>
+              </div>
+              <h3 class="font-heading text-lg font-extrabold text-anan-ink leading-snug">
+                Biennial Christian Teacher Certification &amp; Renewal Guidelines
+              </h3>
+              <p class="text-sm text-anan-body leading-relaxed">
+                Updated fee schedule confirming &#8358;50,000 for new certification and &#8358;25,000 for 2-year renewal across all member institutions.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticleModal('Biennial Christian Teacher Certification & Renewal Guidelines', 'Licensure • Dec 2026', 'Qualified Christian educators must submit official transcripts, a completed application form, principal recommendation, and signed Statement of Faith to receive or renew their 2-year ACSCU teaching license.')" class="font-heading text-xs font-bold text-anan-red hover:text-anan-blue transition-colors">
+              Read More &raquo;
+            </button>
+          </div>
+        </article>
+
+        <article class="bg-white border border-anan-border rounded overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="h-1.5 bg-anan-blue"></div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2 py-0.5 rounded bg-anan-grayBg text-anan-blue font-heading font-bold uppercase text-[10px]">Affiliation</span>
+                <span class="text-anan-muted font-medium">Dec 2026</span>
+              </div>
+              <h3 class="font-heading text-lg font-extrabold text-anan-ink leading-snug">
+                CCET/OCU Samaru, Zaria Distance Learning Intake Update
+              </h3>
+              <p class="text-sm text-anan-body leading-relaxed">
+                Technical affiliation pathways remain open from Certificate to Ph.D. with weekend contact sessions at Charity and Faith Mission.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticleModal('CCET/OCU Samaru, Zaria Distance Learning Intake Update', 'Affiliation • Dec 2026', 'Christian College of Education Technical in technical affiliation with Open Christian University (Lewes, DE, U.S.A.) continues to serve learners nationwide through correspondence, email, and weekend hybrid delivery.')" class="font-heading text-xs font-bold text-anan-red hover:text-anan-blue transition-colors">
+              Read More &raquo;
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. NEWSLETTER SUBSCRIPTION BAR                                       -->
+  <!-- ===================================================================== -->
+  <section id="newsletter" class="bg-white border-t border-anan-border py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <h3 class="font-heading text-xl font-extrabold text-anan-ink">Subscribe to our newsletter to get updates</h3>
+        <p class="text-xs sm:text-sm text-anan-muted mt-1">Receive accreditation notices, CPD workshops, and official Kaduna State Secretariat bulletins.</p>
+      </div>
+      <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+        <input type="email" required placeholder="Enter your email address" class="px-4 py-2.5 rounded border border-anan-border text-sm w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        <button type="submit" class="px-6 py-2.5 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs font-bold uppercase tracking-wider shrink-0 transition-colors">
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. CORPORATE TWO-OFFICE FOOTER (ANAN.ORG.NG LAYOUT)                  -->
+  <!-- ===================================================================== -->
+  <footer id="footer" class="bg-anan-blueDark text-slate-300 border-t-4 border-anan-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Column 1: National / Kaduna Secretariat -->
+        <div class="space-y-3">
+          <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white">ACSCU National / Kaduna Secretariat</h4>
+          <p class="text-xs leading-relaxed text-slate-300">
+            No. 17 Mamman Yola, Samaru, Zaria,<br />
+            Kaduna State, Nigeria.
+          </p>
+          <p class="text-xs leading-relaxed text-slate-300">
+            <strong>Tel:</strong> 08103448110 / 08062269146<br />
+            <strong>Email:</strong> secretariat@acscu.edu.org
+          </p>
+        </div>
+
+        <!-- Column 2: Study & Satellite Centre -->
+        <div class="space-y-3">
+          <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white">Study &amp; Satellite Centre</h4>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Charity and Faith Mission,<br />
+            Samaru, Zaria, Kaduna State.<br />
+            <span class="text-slate-400">(CCET/OCU Distance Learning Centre)</span>
+          </p>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="space-y-3">
+          <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#welcome" class="hover:text-white transition-colors">About ACSCU</a></li>
+            <li><button onclick="openRubricModal()" class="hover:text-white transition-colors">Self-Study Rubric (NC&ndash;EC)</button></li>
+            <li><button onclick="openLicensureModal()" class="hover:text-white transition-colors">Teacher Licensure</button></li>
+            <li><button onclick="openMembershipModal()" class="hover:text-white transition-colors">Membership</button></li>
+            <li><button onclick="openVerifyModal()" class="hover:text-white transition-colors">Verify Status</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[#001A33] py-4 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400 text-center sm:text-left">
+        <span>Copyright &copy; 2026 ACSCU - Association of Christian Schools, Colleges and Universities, Kaduna State, Nigeria.</span>
+        <div class="flex items-center gap-3 text-slate-300">
+          <span class="hover:text-white cursor-pointer" title="Facebook">FB</span>
+          <span class="hover:text-white cursor-pointer" title="X / Twitter">X</span>
+          <span class="hover:text-white cursor-pointer" title="LinkedIn">IN</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS (PORTAL, VERIFY, RUBRIC, LICENSURE, MEMBERSHIP, EVENT, SEARCH) -->
+  <!-- ===================================================================== -->
+
+  <!-- Portal Sign-In Modal -->
+  <div id="portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('portal-modal')">
+    <div class="bg-white rounded max-w-md w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading text-lg font-extrabold">Members Portal Sign-In</h3>
+        <button onclick="closeModal('portal-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handlePortalSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-anan-ink mb-1">Institution ID / Email *</label>
+          <input id="portal-id" type="text" required placeholder="e.g., ACSCU-KD-001" class="w-full px-3.5 py-2.5 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-anan-ink mb-1">Password *</label>
+          <input type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-anan-red hover:bg-anan-redHover text-white font-heading text-xs font-bold uppercase tracking-wider">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Institution Verification Modal -->
+  <div id="verify-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('verify-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading text-lg font-extrabold">Verify Institution Status</h3>
+        <button onclick="closeModal('verify-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-anan-body">Search by ID or institution name. Try <code class="bg-anan-grayBg px-1.5 py-0.5 rounded font-bold text-anan-blue">CCET</code>, <code class="bg-anan-grayBg px-1.5 py-0.5 rounded font-bold text-anan-blue">OCU</code>, or <code class="bg-anan-grayBg px-1.5 py-0.5 rounded font-bold text-anan-blue">ACSCU-KD-001</code>.</p>
+        <div class="flex gap-2">
+          <input id="verify-input" type="text" placeholder="Enter ID or school name..." class="flex-1 px-3.5 py-2.5 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+          <button onclick="runVerification()" class="px-5 py-2.5 rounded bg-anan-blue hover:bg-anan-blueMid text-white font-heading text-xs font-bold uppercase">Verify</button>
+        </div>
+        <div id="verify-result" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Tier Self-Study Rubric Modal -->
+  <div id="rubric-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('rubric-modal')">
+    <div class="bg-white rounded max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 class="font-heading text-lg font-extrabold">4-Tier Self-Study Rubric (NC &ndash; EC)</h3>
+        <button onclick="closeModal('rubric-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="flex border-b border-anan-border bg-anan-grayBg text-xs font-heading font-bold">
+        <button onclick="selectRubricTab('NC', this)" class="rtab flex-1 py-3 border-b-2 border-transparent text-anan-muted hover:text-anan-blue">NC</button>
+        <button onclick="selectRubricTab('PC', this)" class="rtab flex-1 py-3 border-b-2 border-transparent text-anan-muted hover:text-anan-blue">PC</button>
+        <button onclick="selectRubricTab('C', this)" class="rtab flex-1 py-3 border-b-2 border-anan-red text-anan-red bg-white">C (Benchmark)</button>
+        <button onclick="selectRubricTab('EC', this)" class="rtab flex-1 py-3 border-b-2 border-transparent text-anan-muted hover:text-anan-blue">EC</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="rubric-detail" class="p-4 rounded bg-anan-grayBg border-l-4 border-anan-blue text-sm text-anan-ink leading-relaxed">
+          <strong>C — Compliance:</strong> Fully meets ACSCU quality standards across documented governance, faculty, and academic domains. Minimum benchmark required for full accreditation.
+        </div>
+        <div class="text-xs font-heading font-bold uppercase tracking-wider text-anan-blue pt-2">6 Evaluated Core Domains</div>
+        <div class="grid sm:grid-cols-2 gap-2.5 text-xs text-anan-body">
+          <div class="p-3 rounded border border-anan-border">1. Tenets of Faith</div>
+          <div class="p-3 rounded border border-anan-border">2. Mission &amp; Objectives</div>
+          <div class="p-3 rounded border border-anan-border">3. Assessment &amp; Planning</div>
+          <div class="p-3 rounded border border-anan-border">4. Institutional Integrity</div>
+          <div class="p-3 rounded border border-anan-border">5. Authority &amp; Governance</div>
+          <div class="p-3 rounded border border-anan-border">6. Institutional Resources</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Licensure Modal -->
+  <div id="licensure-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('licensure-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading text-lg font-extrabold">Teacher Licensure Fee Schedule</h3>
+        <button onclick="closeModal('licensure-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm">
+        <table class="w-full border border-anan-border text-left text-xs sm:text-sm">
+          <thead class="bg-anan-grayBg font-heading text-anan-blue">
+            <tr><th class="p-3 border-b border-anan-border">Category</th><th class="p-3 border-b border-anan-border">Fee</th><th class="p-3 border-b border-anan-border">Validity</th></tr>
+          </thead>
+          <tbody class="divide-y divide-anan-border">
+            <tr><td class="p-3 font-semibold text-anan-ink">New Certification</td><td class="p-3 font-bold text-anan-red">&#8358;50,000</td><td class="p-3">2 Years</td></tr>
+            <tr><td class="p-3 font-semibold text-anan-ink">Biennial Renewal</td><td class="p-3 font-bold text-anan-blue">&#8358;25,000</td><td class="p-3">2 Years</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-anan-body">Required: Official Transcripts, Completed Application Form, Principal Recommendation Letter, and Signed Statement of Faith.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Membership Modal -->
+  <div id="membership-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('membership-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-red text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading text-lg font-extrabold">Institutional Membership Inquiry</h3>
+        <button onclick="closeModal('membership-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handleMembershipSubmit(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-anan-ink mb-1">Institution Name *</label>
+          <input id="mem-name" type="text" required placeholder="Full legal name" class="w-full px-3.5 py-2 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-anan-ink mb-1">Category</label>
+            <select class="w-full px-3 py-2 rounded border border-anan-border text-sm bg-white">
+              <option>Pastor School</option>
+              <option>Bible Institute</option>
+              <option>Bible College</option>
+              <option>Christian College</option>
+              <option>Christian University</option>
+              <option>Christian Seminary</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-anan-ink mb-1">Corporate Grade</label>
+            <select class="w-full px-3 py-2 rounded border border-anan-border text-sm bg-white">
+              <option>Grade C (&lt;100 staff)</option>
+              <option>Grade B (100&ndash;250 staff)</option>
+              <option>Grade A (250+ staff)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-anan-ink mb-1">Official Email *</label>
+          <input type="email" required placeholder="info@institution.org" class="w-full px-3.5 py-2 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-anan-blue hover:bg-anan-blueMid text-white font-heading text-xs font-bold uppercase tracking-wider">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Annual Convocation / Event Modal -->
+  <div id="event-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('event-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading text-lg font-extrabold">Annual Convocation &amp; Summit</h3>
+        <button onclick="closeModal('event-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-3 text-sm text-anan-body">
+        <p><strong class="text-anan-ink">Location:</strong> Samaru, Zaria, Kaduna State, Nigeria</p>
+        <p><strong class="text-anan-ink">Participants:</strong> Council Evaluators, Provosts, Rectors, Deans, and Certified Christian Educators across member institutions.</p>
+        <p>Contact the Secretariat at <strong>08103448110</strong> or <strong>secretariat@acscu.edu.org</strong> for delegate registration packets.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('article-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop">
+      <div class="bg-anan-blue text-white px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <div id="art-meta" class="text-[11px] font-bold uppercase text-anan-gold"></div>
+          <h3 id="art-title" class="font-heading text-lg font-extrabold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal('article-modal')" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="art-body" class="text-sm text-anan-body leading-relaxed"></p>
+        <div class="text-right">
+          <button onclick="closeModal('article-modal')" class="px-4 py-2 rounded bg-anan-blue text-white font-heading text-xs font-bold uppercase">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/60 backdrop-blur-sm modal-fade" onclick="if(event.target===this) closeModal('search-modal')">
+    <div class="bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden modal-pop p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-heading text-sm font-extrabold text-anan-blue uppercase">Search ACSCU</span>
+        <button onclick="closeModal('search-modal')" class="text-anan-muted hover:text-anan-ink text-xl leading-none">&times;</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="site-search-input" type="text" placeholder="Search rubric, licensure, CCET/OCU..." class="flex-1 px-3.5 py-2.5 rounded border border-anan-border text-sm focus:outline-none focus:ring-2 focus:ring-anan-blue" />
+        <button onclick="runSiteSearch()" class="px-5 py-2.5 rounded bg-anan-red text-white font-heading text-xs font-bold uppercase">Go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] max-w-sm w-full px-4 sm:px-0 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // Hero Carousel
+    let currentHero = 0;
+    let heroTimer = setInterval(() => goToHeroSlide((currentHero + 1) % 2), 6500);
+
+    function goToHeroSlide(idx) {
+      currentHero = idx;
+      for (let i = 0; i < 2; i++) {
+        const el = document.getElementById(`hero-slide-${i}`);
+        el.className = i === idx
+          ? `hero-slide-active hero-bg-${i + 1} min-h-[480px] sm:min-h-[520px] flex items-center`
+          : `hero-slide-inactive hero-bg-${i + 1} min-h-[480px] sm:min-h-[520px] flex items-center`;
+      }
+      document.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.className = i === idx ? 'hero-dot w-8 h-2 rounded-full bg-anan-red transition-all' : 'hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all';
+      });
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => goToHeroSlide((currentHero + 1) % 2), 6500);
+    }
+
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function openPortalModal() { openModal('portal-modal'); }
+    function openMembershipModal() { openModal('membership-modal'); }
+    function openRubricModal() { openModal('rubric-modal'); }
+    function openLicensureModal() { openModal('licensure-modal'); }
+    function openEventModal() { openModal('event-modal'); }
+    function openSearchModal() { openModal('search-modal'); document.getElementById('site-search-input').focus(); }
+
+    function openVerifyModal(prefill = '') {
+      document.getElementById('verify-input').value = prefill;
+      document.getElementById('verify-result').classList.add('hidden');
+      openModal('verify-modal');
+      if (prefill) runVerification();
+    }
+
+    function runVerification() {
+      const q = document.getElementById('verify-input').value.trim().toLowerCase();
+      const box = document.getElementById('verify-result');
+      box.classList.remove('hidden');
+      if (q && (q.includes('ccet') || q.includes('ocu') || q.includes('acscu-kd-001'))) {
+        box.className = 'p-4 rounded border border-blue-200 bg-anan-grayBg text-xs space-y-1.5 text-anan-ink';
+        box.innerHTML = `
+          <div class="font-heading font-bold text-anan-blue uppercase">Verified Member Record &bull; Active</div>
+          <div><strong>ID:</strong> ACSCU-KD-001</div>
+          <div><strong>Institution:</strong> Christian College of Education Technical (CCET) / Open Christian University (OCU)</div>
+          <div><strong>Campus:</strong> Charity and Faith Mission, Samaru, Zaria, Kaduna State</div>
+          <div><strong>Status:</strong> <span class="text-green-700 font-bold">Accredited / Affiliated Member</span></div>
+        `;
+      } else {
+        box.className = 'p-4 rounded border border-red-200 bg-red-50 text-xs text-red-900';
+        box.innerHTML = `No matching record found. Try <strong>CCET</strong>, <strong>OCU</strong>, or <strong>ACSCU-KD-001</strong>.`;
+      }
+    }
+
+    const RUBRIC_TEXT = {
+      NC: '<strong>NC — Non-Compliance:</strong> Required evidence or institutional practice is absent. A documented corrective action plan is required before review continues.',
+      PC: '<strong>PC — Partial Compliance:</strong> Key elements are in place, but documentation or operational consistency needs strengthening.',
+      C:  '<strong>C — Compliance:</strong> Fully meets ACSCU quality standards across documented governance, faculty, and academic domains. Minimum benchmark required for full accreditation.',
+      EC: '<strong>EC — Exceeds Compliance:</strong> Demonstrates exemplary stewardship, innovation, and model Christian higher education practice.'
+    };
+
+    function selectRubricTab(code, btn) {
+      document.querySelectorAll('.rtab').forEach(b => {
+        b.className = 'rtab flex-1 py-3 border-b-2 border-transparent text-anan-muted hover:text-anan-blue';
+      });
+      btn.className = 'rtab flex-1 py-3 border-b-2 border-anan-red text-anan-red bg-white';
+      document.getElementById('rubric-detail').innerHTML = RUBRIC_TEXT[code];
+    }
+
+    function openArticleModal(title, meta, body) {
+      document.getElementById('art-title').textContent = title;
+      document.getElementById('art-meta').textContent = meta;
+      document.getElementById('art-body').textContent = body;
+      openModal('article-modal');
+    }
+
+    function runSiteSearch() {
+      const q = document.getElementById('site-search-input').value.trim().toLowerCase();
+      closeModal('search-modal');
+      if (q.includes('rubric') || q.includes('guide')) openRubricModal();
+      else if (q.includes('licen') || q.includes('fee')) openLicensureModal();
+      else if (q.includes('ccet') || q.includes('ocu') || q.includes('verify')) openVerifyModal(q);
+      else showToast('Search Complete', `Showing results for "${q || 'ACSCU'}". Use the navigation menus to explore specific sections.`);
+    }
+
+    function showToast(title, msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-anim pointer-events-auto bg-anan-blueDark text-white border-l-4 border-anan-red rounded shadow-xl p-4';
+      el.innerHTML = `<div class="font-heading text-xs font-bold uppercase text-anan-gold">${title}</div><div class="text-xs text-slate-200 mt-1 leading-relaxed">${msg}</div>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+
+    function handlePortalSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('portal-id').value.trim();
+      closeModal('portal-modal');
+      e.target.reset();
+      showToast('Portal Sign-In', `Demo session initiated for ${id}. Contact secretariat@acscu.edu.org for live access.`);
+    }
+
+    function handleMembershipSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('mem-name').value.trim();
+      closeModal('membership-modal');
+      e.target.reset();
+      showToast('Membership Inquiry Received', `Thank you. Your inquiry for ${name} has been logged with the ACSCU Secretariat.`);
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed', 'You have been subscribed to ACSCU newsletters and official updates.');
+    }
+  </script>
+</body>
+</html>
